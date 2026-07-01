@@ -1,0 +1,71 @@
+# =====================================================
+# AI Movie Automation - project configuration
+# Edit these values, then run run_movie.bat
+# =====================================================
+
+project:
+  name: "MyFirstMovie"
+  output_root: "Projects"
+  seed: 42
+
+# ------- Story inputs (Step 1: Prompt Engineering) -------
+story:
+  genre: "sci-fi"
+  language: "english"
+  duration_minutes: 3
+  story_type: "short film"
+  characters:
+    - name: "Ava"
+      description: "a curious young engineer"
+    - name: "Kade"
+      description: "a weary space pilot"
+  theme: "hope against isolation"
+  emotion: "melancholic, then uplifting"
+  location: "an abandoned orbital station"
+  ending: "bittersweet reunion"
+
+# ------- Output format (Steps 6 & 14) -------
+video:
+  resolution: "1080p"   # 480p | 720p | 1080p | 1440p | 4k
+  fps: 24
+  clip_seconds: 4       # 1..6
+  export_format: "mp4"  # mp4 | mov | mkv | avi
+  bitrate: "12M"
+
+# ------- Hardware -------
+hardware:
+  device: "auto"        # auto | cuda | cpu
+  gpu_memory_warn_mb: 1024
+
+# ------- Local model backends -------
+backends:
+  # Local LLM for prompt/screenplay. Uses Ollama HTTP API if available.
+  llm:
+    provider: "ollama"        # ollama | none
+    endpoint: "http://127.0.0.1:11434"
+    model: "llama3"
+  comfyui:
+    endpoint: "http://127.0.0.1:8188"
+  tts:
+    provider: "piper"         # piper | xtts | none
+
+# ------- Pipeline control -------
+pipeline:
+  # Set any stage to false to skip it. Order is fixed.
+  stages:
+    prompt_engineering: true
+    screenplay: true
+    characters: true
+    storyboard: true
+    subscenes: true
+    image_generation: true
+    face_sync: true
+    voice: true
+    lip_sync: true
+    gestures: true
+    background_animation: true
+    clip_generation: true
+    enhancement: true
+    editing: true
+    export: true
+  resume: true              # skip stages already marked complete in state.json

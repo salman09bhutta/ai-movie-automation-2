@@ -1,0 +1,7 @@
+# Base orchestration dependencies (lightweight, always installed).
+# Heavy AI packages (torch, diffusers, TTS, etc.) are installed per-stage
+# on demand so the base pipeline stays runnable on any machine.
+PyYAML>=6.0
+tqdm>=4.66
+rich>=13.7
+requests>=2.31
